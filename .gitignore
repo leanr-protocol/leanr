@@ -1,0 +1,16 @@
+# Lean build output
+.lake/
+build/
+audit.txt
+
+# Rust test output
+target/
+tests/target/
+
+# Never commit keys or secrets
+*.json.key
+keys/
+*-keypair.json
+*.pem
+.env
+.env.*
