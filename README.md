@@ -28,6 +28,10 @@ Site: https://useleanr.com · X: [@useleanr](https://x.com/useleanr) · Ticker: 
 | `scripts/check-proofs.sh` | Builds the proofs and runs the axiom audit |
 | `scripts/verify-onchain.py` | Hashes the live mainnet program bytes and compares them with the hash above |
 | `tests/` | Rust LiteSVM tests and a separate reference model of the market |
+| `tests/src/bin/adversarial_fuzz.rs` | Stateful and adversarial fuzzer (LiteSVM) |
+| `scripts/audit-binary.py` | sBPF binary and syscall audit of `build/leanr.so` |
+| `scripts/replay-proofs.sh` | Fresh kernel replay (`leanchecker --fresh`), axiom audit and source scan |
+| `docs/VERIFICATION.md` | Verification checks, commands, recorded results and outputs |
 | `Dockerfile.repro` | Clean-room build and proof check |
 
 ## Build
@@ -120,6 +124,21 @@ There is no bytecode-level proof. lean-svm's `--certify` checks the compilation 
 - runs the Rust LiteSVM tests and checks for `135 passed, 0 failed`;
 - runs `scripts/verify-onchain.py` against mainnet;
 - builds the proofs and checks for `OK: 389 theorems, 0 sorryAx`.
+
+## Verification
+
+Details and recorded outputs: [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+| Check | Command | Result |
+|---|---|---|
+| Certified sBPF build | `./build.sh` | SHA-256 `e9df355e...3249`, matches mainnet |
+| Source-level Lean 4 proofs | `./scripts/check-proofs.sh` | 389 theorems, 0 `sorryAx` |
+| Fresh kernel replay | `./scripts/replay-proofs.sh` | `leanchecker --fresh` accepts every `LeanrProofs` module; only `propext`, `Classical.choice`, `Quot.sound` |
+| LiteSVM tests | `cd tests && ./run.sh` | 135 passed, 0 failed |
+| Stateful and adversarial fuzzing | `cd tests && cargo run --release --bin adversarial_fuzz` | 3,000 sequences, 120,000 steps, 0 invariant failures; 28,814 adversarial steps, all rejected |
+| sBPF binary and syscall audit | `python3 scripts/audit-binary.py` | size and SHA-256 match; 0 writable sections; 2 syscalls (`sol_invoke_signed_c`, `sol_get_clock_sysvar`) |
+
+The proofs are source level, not bytecode level. The upgrade authority is still set, so the program is not frozen.
 
 ## License
 

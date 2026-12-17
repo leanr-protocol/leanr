@@ -3,6 +3,7 @@ name = "leanr-tests"
 version = "0.1.0"
 edition = "2021"
 publish = false
+default-run = "leanr-tests"
 
 [dependencies]
 litesvm = "0.18.2"

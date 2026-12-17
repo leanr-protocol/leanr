@@ -1,0 +1,12 @@
+== leanchecker --fresh LeanrProofs
+OK: leanchecker --fresh accepted every LeanrProofs module (521s)
+== axiom audit
+audited theorems: 389, lines mentioning sorryAx: 0
+OK: only propext, Classical.choice, Quot.sound (or no axioms)
+      282 depends on axioms: [propext, Classical.choice, Quot.sound]
+       80 depends on axioms: [propext, Quot.sound]
+       13 depends on axioms: [propext]
+  14 no axioms
+== source hygiene
+OK: no sorry, axiom, native_decide, implemented_by, extern or unsafe in the Lean sources
+OK: proof replay passed

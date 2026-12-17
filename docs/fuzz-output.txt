@@ -1,0 +1,34 @@
+leanr adversarial fuzzer: 3000 sequences x 40 steps
+step kind                                      sent  succeeded
+adv: borrow on victim position                 2363          0
+adv: deposit from foreign token account        2362          0
+adv: deposit into victim position              2449          0
+adv: init market twice                         2408          0
+adv: liquidation misuse                        2400          0
+adv: malformed instruction data                2375          0
+adv: missing accounts                          2354          0
+adv: missing owner signature                   2429          0
+adv: spoofed authority                         2404          0
+adv: spoofed vault                             2391          0
+adv: withdraw victim position                  2418          0
+adv: wrong mint                                2461          0
+borrow                                        15561       3114
+deposit                                       17996       5323
+future price                                   1557          0
+liquidate                                     10725        839
+price not owned by Pyth                        1501          0
+price shock                                    1552          0
+repay                                         10592       4992
+stale price                                    1519          0
+swapped price account order (owner signs)      2466        151
+truncated/partial price                        1529          0
+warp                                           6047          0
+wide confidence                                1471          0
+withdraw                                      13278       1347
+withdraw to another user's token account (owner signs)     2402        353
+wrong feed id                                  1483          0
+zero/negative price                            1507          0
+steps: 120000, honest steps succeeded: 34285, honest steps rejected by program rules: 56901, liquidations: 839
+adversarial steps: 28814, rejected: 28814
+runtime: 44.1s
+OK: 3000 sequences, 120000 steps, 0 invariant failures
