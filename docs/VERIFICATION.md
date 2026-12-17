@@ -98,3 +98,30 @@ Summary of the recorded output:
 - no `sol_alloc_free_` (no heap allocator), no indirect calls (`callx`).
 
 This audit describes the compiled binary. It is not a proof of the bytecode.
+
+## 4. Live mainnet tests
+
+These transactions ran on Solana mainnet against program `8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4L8`, market `8ejkHrXE52fyAty8HeJps27QH3T7gajVTTbJyu11XGW`, on Dec 16 2026 (times ET). All succeeded.
+
+Earlier, one wallet supplied 0.05 SOL and withdrew it:
+
+| Step | Transaction |
+|---|---|
+| Supply 0.05 SOL | [`35jYjKXhQzMeUUrphAanJA5F7gWcddf9CQNXkhKMga7V5rhKefFaiXPMFFNVohiucZ3U4EgWB3D9PXAXHFGX2WJp`](https://solscan.io/tx/35jYjKXhQzMeUUrphAanJA5F7gWcddf9CQNXkhKMga7V5rhKefFaiXPMFFNVohiucZ3U4EgWB3D9PXAXHFGX2WJp) |
+| Withdraw 0.05 SOL | [`3WBziGmS9jm2gz1D69ncmEtpjytmoBeuPoNZJ6WUKHvfunc8pdw4gepLGPS1se7EWyEv1H52N1qRAAH6qNUUYDfD`](https://solscan.io/tx/3WBziGmS9jm2gz1D69ncmEtpjytmoBeuPoNZJ6WUKHvfunc8pdw4gepLGPS1se7EWyEv1H52N1qRAAH6qNUUYDfD) |
+
+Borrow and repay test. One position cannot borrow an asset it supplies, so the test used two positions of the same wallet: position A supplied USDC as pool liquidity, and position B supplied SOL as collateral and borrowed USDC against it.
+
+| Time (ET) | Step | Transaction |
+|---|---|---|
+| 8:29 PM | Swap 0.06 SOL to 3.2734 USDC (Jupiter) | [`3rZEGjZM9fjoppxKE4UMQ9v9C5nd9J2xsKReyya4Fra6v1P85g4XR43Zfwcf4CMS8Z963XQK2uyt8LkXENMCwjWh`](https://solscan.io/tx/3rZEGjZM9fjoppxKE4UMQ9v9C5nd9J2xsKReyya4Fra6v1P85g4XR43Zfwcf4CMS8Z963XQK2uyt8LkXENMCwjWh) |
+| 8:30 PM | Position A: supply 2.9734 USDC | [`2bzgHJuRaxeakvnv1Tx5FQWpJ5n9THi43GbtB2vMHma1mWqs4KLRRUgdZvkG62eiw1UZXzV5rv5k4z8tLBjfoC8`](https://solscan.io/tx/2bzgHJuRaxeakvnv1Tx5FQWpJ5n9THi43GbtB2vMHma1mWqs4KLRRUgdZvkG62eiw1UZXzV5rv5k4z8tLBjfoC8) |
+| 8:30 PM | Position A: supply 0.1 SOL | [`3ZUCikzWfodAc97tm8oD2uAqpJbvJKJZ4dgL41mYszPVUTNX6cVZc5STfshoy45kGQQ9sVgBLMcZKstfQFDDQVZ1`](https://solscan.io/tx/3ZUCikzWfodAc97tm8oD2uAqpJbvJKJZ4dgL41mYszPVUTNX6cVZc5STfshoy45kGQQ9sVgBLMcZKstfQFDDQVZ1) |
+| 8:31 PM | Position A: withdraw 0.1 SOL | [`5EenLP9v5uyAicfSMKUA4Z78Drsz59kYZVZcnfihcwodZNGQiFfmgnmw7xXZdNki8r7FAx1haNZfDQHTGCRYF9GU`](https://solscan.io/tx/5EenLP9v5uyAicfSMKUA4Z78Drsz59kYZVZcnfihcwodZNGQiFfmgnmw7xXZdNki8r7FAx1haNZfDQHTGCRYF9GU) |
+| 8:31 PM | Position B: supply 0.1 SOL | [`2bJR2BUjwmfBpNUmuqthdqh7LieJPjBQihRF8noqWGRemVHuM66VBrPS2638Dah4xzUh6xh96zonGYebxCfyS1ab`](https://solscan.io/tx/2bJR2BUjwmfBpNUmuqthdqh7LieJPjBQihRF8noqWGRemVHuM66VBrPS2638Dah4xzUh6xh96zonGYebxCfyS1ab) |
+| 8:32 PM | Position B: borrow 1 USDC | [`2YHn3o5CoXrGoJhaB9jd1rH4eKZ4M8S6iMBAUnVBE45ZS3FkG6Jik6GTgG3MKfhsDtUgy71AP7bHUhTookoVBJXE`](https://solscan.io/tx/2YHn3o5CoXrGoJhaB9jd1rH4eKZ4M8S6iMBAUnVBE45ZS3FkG6Jik6GTgG3MKfhsDtUgy71AP7bHUhTookoVBJXE) |
+| 8:32 PM | Position B: repay all USDC debt, interest included (1.000001 USDC) | [`59VigYmVKRHqiJVfpKEKN5SAGz8gZwwQ2GnrukzvLkBVFTg41q1fxBTU138vXe3kjmEUCZX9WXSrZTAGiqpKcSJu`](https://solscan.io/tx/59VigYmVKRHqiJVfpKEKN5SAGz8gZwwQ2GnrukzvLkBVFTg41q1fxBTU138vXe3kjmEUCZX9WXSrZTAGiqpKcSJu) |
+| 8:32 PM | Position B: withdraw all SOL | [`ufYSzWYYCcbt79J3o7AwWkLe4o6rhf4sAtvoBkVwGAUE16xwWu5paT3rH6zGTEJupK46vS7HL9yYqdV4mDuBpxc`](https://solscan.io/tx/ufYSzWYYCcbt79J3o7AwWkLe4o6rhf4sAtvoBkVwGAUE16xwWu5paT3rH6zGTEJupK46vS7HL9yYqdV4mDuBpxc) |
+| 8:32 PM | Position A: withdraw all USDC | [`48CHxyxRr4H4aGfs5BP1pqZ3pLHkTrqAWHWKoYvCAVCH23DegnqEyniqCgnhHTtgtV9zZcY6B3JuXuiQvamgy4AW`](https://solscan.io/tx/48CHxyxRr4H4aGfs5BP1pqZ3pLHkTrqAWHWKoYvCAVCH23DegnqEyniqCgnhHTtgtV9zZcY6B3JuXuiQvamgy4AW) |
+
+After the last step, both positions held zero supply shares and zero debt, and both vaults held 0.
