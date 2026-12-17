@@ -123,7 +123,8 @@ There is no bytecode-level proof. lean-svm's `--certify` checks the compilation 
 - builds `build/leanr.so` and checks both SHA-256 values;
 - runs the Rust LiteSVM tests and checks for `135 passed, 0 failed`;
 - runs `scripts/verify-onchain.py` against mainnet;
-- builds the proofs and checks for `OK: 389 theorems, 0 sorryAx`.
+- runs the sBPF binary audit;
+- builds the proofs and checks for `OK: 389 theorems, 0 sorryAx`, only when the workflow is started by hand.
 
 ## Verification
 
