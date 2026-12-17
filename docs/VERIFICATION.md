@@ -2,7 +2,7 @@
 
 This page lists the verification checks in this repository, how to reproduce each one, and the result recorded for this release. All checks are local and reproducible from a clean checkout.
 
-The program is `8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4L8` on mainnet. The upgrade authority is still set, so the program is upgradeable. The Lean 4 proofs are source level: they are about the program's own Lean code, not about the sBPF bytecode.
+The program is `8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4L8` on mainnet. The upgrade authority is none, so the program is frozen ([freeze tx](https://solscan.io/tx/P15o1haAx9EpMfp67eFSRcCesNeheVX72xpuhmkjy9jqD1HCrad3HZayfxbkFidkC5C6VngiFLN97PxGmtyYMaC), Dec 16 2026). The Lean 4 proofs are source level: they are about the program's own Lean code, not about the sBPF bytecode.
 
 | Check | Command | Result |
 |---|---|---|

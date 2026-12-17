@@ -12,7 +12,7 @@ Site: https://useleanr.com · X: [@useleanr](https://x.com/useleanr) · Ticker: 
 | SHA-256 of deployed code with trailing zeros removed (Lean Client style, 29,129 bytes) | `2535fa06a1dfeaaa8899098cc92e9184ee69cbdc6b9ef038893747e8d3f3fdd1` |
 | Proof audit | 389 theorems, 0 `sorryAx`; every theorem uses only `propext`, `Classical.choice`, `Quot.sound`, or no axioms |
 | Top theorem | `Leanr.Proofs.Final.leanr_solvency_final` |
-| Upgrade authority | still set (`BRP4oNnUCcsKrixs7za2ktrZ5fLrhMD1oDP2Ssv5doju`). The program is upgradeable. |
+| Upgrade authority | none. The program is frozen ([freeze tx](https://solscan.io/tx/P15o1haAx9EpMfp67eFSRcCesNeheVX72xpuhmkjy9jqD1HCrad3HZayfxbkFidkC5C6VngiFLN97PxGmtyYMaC), Dec 16 2026). |
 
 ## Layout
 
@@ -75,8 +75,8 @@ The script reads the program account `8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4
   "programId": "8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4L8",
   "sha256": "e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249",
   "verified": true,
-  "upgradeAuthority": "BRP4oNnUCcsKrixs7za2ktrZ5fLrhMD1oDP2Ssv5doju",
-  "immutable": false
+  "upgradeAuthority": null,
+  "immutable": true
 }
 ```
 
@@ -92,7 +92,7 @@ print(hashlib.sha256(t).hexdigest(), len(t))
 PY
 ```
 
-A matching hash shows the deployed bytes are the bytes this source builds. Because the upgrade authority is still set, the program can be replaced later, and a later check could fail.
+A matching hash shows the deployed bytes are the bytes this source builds. The upgrade authority was removed on Dec 16 2026 ([freeze tx](https://solscan.io/tx/P15o1haAx9EpMfp67eFSRcCesNeheVX72xpuhmkjy9jqD1HCrad3HZayfxbkFidkC5C6VngiFLN97PxGmtyYMaC)), so the program is frozen and the deployed bytes cannot be replaced.
 
 ## What is proven
 
@@ -140,7 +140,7 @@ Details and recorded outputs: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 | Stateful and adversarial fuzzing | `cd tests && cargo run --release --bin adversarial_fuzz` | 3,000 sequences, 120,000 steps, 0 invariant failures; 28,814 adversarial steps, all rejected |
 | sBPF binary and syscall audit | `python3 scripts/audit-binary.py` | size and SHA-256 match; 0 writable sections; 2 syscalls (`sol_invoke_signed_c`, `sol_get_clock_sysvar`) |
 
-The proofs are source level, not bytecode level. The upgrade authority is still set, so the program is not frozen.
+The proofs are source level, not bytecode level. The program itself is frozen: its upgrade authority is none ([freeze tx](https://solscan.io/tx/P15o1haAx9EpMfp67eFSRcCesNeheVX72xpuhmkjy9jqD1HCrad3HZayfxbkFidkC5C6VngiFLN97PxGmtyYMaC)).
 
 ## License
 
