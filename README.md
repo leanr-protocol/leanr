@@ -32,6 +32,7 @@ Site: https://useleanr.com · X: [@useleanr](https://x.com/useleanr) · Ticker: 
 | `scripts/audit-binary.py` | sBPF binary and syscall audit of `build/leanr.so` |
 | `scripts/replay-proofs.sh` | Fresh kernel replay (`leanchecker --fresh`), axiom audit and source scan |
 | `docs/VERIFICATION.md` | Verification checks, commands, recorded results and outputs |
+| [`keeper/`](keeper/) | Open liquidation bot: scans positions, liquidates unhealthy ones, earns the liquidation bonus |
 | `Dockerfile.repro` | Clean-room build and proof check |
 
 ## Build

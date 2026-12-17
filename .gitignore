@@ -14,3 +14,10 @@ keys/
 *.pem
 .env
 .env.*
+
+# Liquidation bot
+node_modules/
+keeper/keeper.json
+keeper/*.log
+keeper/keeper.out
+keeper/liquidations.txt
